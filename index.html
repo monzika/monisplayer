@@ -14,22 +14,31 @@
   <body>
     <main class="app-shell">
       <header class="app-header">
-        <div>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <div>
           <p class="eyebrow">OFFLINE MUSIC PLAYER</p>
           <h1>Pocket Playlist</h1>
+          </div>
         </div>
-        <span class="privacy-note">On your device</span>
+        <span class="privacy-note"><span aria-hidden="true">●</span> On your device</span>
       </header>
 
-      <section class="library-picker" aria-labelledby="library-heading">
-        <div>
+      <section id="library-picker" class="library-picker" aria-labelledby="library-heading">
+        <div class="library-copy">
           <h2 id="library-heading">Your music folder</h2>
-          <p>Choose a folder to find its MP3 files.</p>
+          <p>Choose a folder or drop MP3 files here. Nothing is uploaded.</p>
         </div>
-        <button id="choose-folder" class="button button-primary" type="button">
-          Choose folder
-        </button>
+        <div class="library-actions">
+          <button id="choose-files" class="button button-secondary" type="button">
+            Choose files
+          </button>
+          <button id="choose-folder" class="button button-primary" type="button">
+            Choose folder
+          </button>
+        </div>
         <input id="folder-input" type="file" accept=".mp3,audio/mpeg" webkitdirectory directory multiple hidden />
+        <input id="file-input" type="file" accept=".mp3,audio/mpeg" multiple hidden />
       </section>
 
       <p id="status" class="status" role="status" aria-live="polite">Choose a folder to build your playlist.</p>
@@ -40,7 +49,7 @@
         </div>
         <div class="now-playing">
           <p class="eyebrow">NOW PLAYING</p>
-          <h2 id="current-title">No song selected</h2>
+          <h2 id="current-title" title="No song selected">No song selected</h2>
           <p id="current-detail">Your selected MP3s will appear below.</p>
         </div>
 
@@ -62,6 +71,13 @@
           </button>
         </div>
 
+        <div class="tuning-control">
+          <button id="tuning-toggle" class="tuning-button" type="button" aria-pressed="false" data-requires-track disabled>
+            <span>528 Hz</span>
+            <span id="tuning-state">Standard 440 Hz</span>
+          </button>
+        </div>
+
         <label class="volume-control" for="volume">
           <span aria-hidden="true">🔊</span>
           <span class="sr-only">Volume</span>
@@ -76,6 +92,14 @@
             <p class="eyebrow">LIBRARY</p>
             <h2 id="playlist-heading">Playlist <span id="track-count">0 songs</span></h2>
           </div>
+          <button id="clear-library" class="text-button" type="button" disabled>Clear</button>
+        </div>
+        <div class="playlist-tools">
+          <label class="search-control" for="search">
+            <span aria-hidden="true">⌕</span>
+            <span class="sr-only">Search playlist</span>
+            <input id="search" type="search" placeholder="Search your playlist" autocomplete="off" disabled />
+          </label>
         </div>
         <ul id="playlist" class="playlist" aria-label="Playlist">
           <li class="empty-state">Your MP3 files will show up here.</li>
